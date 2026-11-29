@@ -9,6 +9,7 @@ npm install
 npm run check   # lint + format check + typecheck + tests
 npm run build   # dist/twforge.js (main script) and dist/twforge.user.js (loader, once its URL is set)
 npm run dev     # watch + serve the main script locally, with a loader for it
+npm run preview # preview/dossier.js: the village page's building blocks with sample data, see preview/dossier.html
 ```
 
 Requires Node.js 24+ and npm 11.17+. `.npmrc` skips install scripts, refuses git
@@ -34,10 +35,18 @@ lacks, change the contract in `twforge/docs` first. Don't add hand-written types
 ## Layout
 
 ```
-src/main.ts            entry point of the bundle
+src/main.ts            entry point of the bundle: dispatches to the page module of the current screen
 src/api/client.ts      typed Developer API client
+src/api/requests.ts    the requests the script makes, each at most once per page
+src/api/types.ts       short names for the contract's schemas
+src/pages/             one module per game screen; the only place that calls the API
+src/ui/                rendering, without API calls: data needed on demand comes in through loaders
+src/match/             reading the game's DOM and matching its rows to API data
+src/features/          player actions (rename, export)
 src/globals.d.ts       types for page globals (game_data, TWForgeConfig) and build-time constants
 scripts/build.ts       esbuild bundle + userscript header from package.json "userscript"
+scripts/preview.ts     builds the preview
+preview/               the village page's building blocks with sample data, in a plain browser
 test/                  node:test tests (Node runs the .ts files directly)
 ```
 

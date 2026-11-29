@@ -1,5 +1,5 @@
 {
-  // Browser code only, without Node types: Node APIs in src/ fail the typecheck.
+  // Browser code only (src/ and preview/), without Node types: Node APIs there fail the typecheck.
   "compilerOptions": {
     "target": "ES2022",
     "module": "ESNext",
@@ -17,5 +17,5 @@
     "skipLibCheck": true,
     "types": []
   },
-  "include": ["src"]
+  "include": ["src", "preview"]
 }

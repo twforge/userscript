@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>TW Forge — Dorfseiten-Vorschau</title>
+    <style>
+      /* Only the scaffolding around the scenarios lives here. Everything inside a card is rendered by
+       the real source and styled by the real injected stylesheet — see preview/dossier.ts. */
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #d9c19a;
+        color: #2b1c0a;
+        font-family: Verdana, Arial, sans-serif;
+        font-size: 12px;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 18px;
+      }
+      .intro {
+        margin: 0 0 20px;
+        max-width: 70ch;
+        color: #5a4a2a;
+        line-height: 1.5;
+      }
+      #scenarios {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        align-items: flex-start;
+      }
+      .card h2 {
+        margin: 0 0 8px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #6a5a3a;
+      }
+      /* The left village-info column is narrow in game; the details column is wide. Mirror both so the
+       facts block is judged at the width it actually gets. */
+      .card-column {
+        width: 320px;
+      }
+      .card-panel {
+        width: 480px;
+      }
+      .card-wide {
+        width: 100%;
+        max-width: 820px;
+      }
+      .nothing {
+        margin: 0;
+        padding: 10px;
+        border: 1px dashed #b0906a;
+        border-radius: 3px;
+        color: #6a5a3a;
+        font-style: italic;
+      }
+      /* Stand-in for the game's own table styling, so nested vis tables sit on a believable ground. */
+      table.vis {
+        width: 100%;
+        border-collapse: collapse;
+        background: #f4e4bc;
+      }
+      table.vis th {
+        background: #c1a264;
+        text-align: left;
+        padding: 3px 6px;
+        font-size: 11px;
+      }
+      table.vis td {
+        padding: 4px 6px;
+        border: 1px solid #d8c39a;
+        vertical-align: top;
+      }
+      a {
+        color: #5a3a0a;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>TW Forge — Dorfseiten-Vorschau</h1>
+    <p class="intro">
+      Jeder Block wird von derselben Funktion gebaut, die auch im Spiel läuft, und benutzt dasselbe injizierte
+      Stylesheet. Wenn hier etwas gut aussieht, sieht es im Spiel genauso aus. Neu bauen mit <code>npm run build</code>,
+      dann diese Datei neu laden.
+    </p>
+    <div id="scenarios"></div>
+    <script src="dossier.js"></script>
+  </body>
+</html>
