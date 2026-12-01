@@ -8,7 +8,6 @@
 // two the game defines.
 
 import type { IncomingAttack } from '../api/types.ts';
-
 import { unitLabel } from '../labels.ts';
 import { gameImage, headerCell, textElement } from './dom.ts';
 import { gameArrival } from './format.ts';

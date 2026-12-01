@@ -3,7 +3,6 @@
 // Deliberately lazy — ten rows would otherwise mean ten requests for reports nobody looks at.
 
 import type { BattleReport } from '../api/types.ts';
-
 import { renderBattleReport } from './battle-report.ts';
 import { attachHoverPanel } from './hover-panel.ts';
 

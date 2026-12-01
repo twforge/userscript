@@ -1,6 +1,5 @@
 import { isAuthError, isNotFound } from '../api/requests.ts';
 import { getApiKey } from '../config.ts';
-
 import { openSettings } from './settings.ts';
 import { injectStyles } from '../ui/styles.ts';
 

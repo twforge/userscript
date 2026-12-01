@@ -2,7 +2,6 @@
 // it. Anything not known is left out entirely; an absent fact is never a "no".
 
 import type { DossierLoyalty, DossierNote, VillageDossier } from '../api/types.ts';
-
 import { gameImage, panelHeader, textElement } from './dom.ts';
 import { timeAgo } from './format.ts';
 import type { Loaders } from './loaders.ts';
