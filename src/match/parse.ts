@@ -97,7 +97,7 @@ export function parseArrival(text: string, clock: ServerClock): number | null {
  * only written when there are any, so second-precision worlds read like the game's own columns.
  */
 export function formatArrival(epochMs: number, clock: ServerClock): string {
-  const arrival = new Date(epochMs + utcOffsetMsAt(epochMs, clock));
+  const { arrival, date, time } = serverMoment(epochMs, clock);
   const today = new Date(clock.nowMs + clock.utcOffsetSec * 1000);
   const dayDiff = Math.round(
     (Date.UTC(arrival.getUTCFullYear(), arrival.getUTCMonth(), arrival.getUTCDate()) -
@@ -105,13 +105,29 @@ export function formatArrival(epochMs: number, clock: ServerClock): string {
       86_400_000,
   );
 
-  const pad = (value: number, length = 2): string => String(value).padStart(length, '0');
-  const ms = arrival.getUTCMilliseconds();
-  const time =
-    `${pad(arrival.getUTCHours())}:${pad(arrival.getUTCMinutes())}:${pad(arrival.getUTCSeconds())}` +
-    (ms > 0 ? `:${pad(ms, 3)}` : '');
-
   if (dayDiff === 0) return `heute um ${time}`;
   if (dayDiff === 1) return `morgen um ${time}`;
-  return `am ${pad(arrival.getUTCDate())}.${pad(arrival.getUTCMonth() + 1)}. um ${time}`;
+  return `am ${date} um ${time}`;
+}
+
+/**
+ * Format an epoch as a fixed server-time date, e.g. "11.07. 14:18:55:127": unlike {@link formatArrival} it reads
+ * the same on any later day. Milliseconds as in {@link formatArrival}.
+ */
+export function formatArrivalDate(epochMs: number, clock: ServerClock): string {
+  const { date, time } = serverMoment(epochMs, clock);
+  return `${date} ${time}`;
+}
+
+function serverMoment(epochMs: number, clock: ServerClock): { arrival: Date; date: string; time: string } {
+  const arrival = new Date(epochMs + utcOffsetMsAt(epochMs, clock));
+  const pad = (value: number, length = 2): string => String(value).padStart(length, '0');
+  const ms = arrival.getUTCMilliseconds();
+  return {
+    arrival,
+    date: `${pad(arrival.getUTCDate())}.${pad(arrival.getUTCMonth() + 1)}.`,
+    time:
+      `${pad(arrival.getUTCHours())}:${pad(arrival.getUTCMinutes())}:${pad(arrival.getUTCSeconds())}` +
+      (ms > 0 ? `:${pad(ms, 3)}` : ''),
+  };
 }

@@ -78,8 +78,9 @@ test('defensive source renders as Fake', () => {
   assert.equal(rename(fake, '{size} | {coord}'), 'Ramme » Fake | 480|655 «');
 });
 
-test('arrival is written the way the game writes it, in server time', () => {
-  assert.equal(rename({}, '{arrival}'), 'Ramme » heute um 14:18:55 «');
+test('arrival is written as a fixed date in server time, so the name still holds on a later day', () => {
+  assert.equal(rename({}, '{arrival}'), 'Ramme » 11.07. 14:18:55 «');
+  assert.equal(rename({ arrival: '2026-07-12T12:18:55.127Z' }, '{arrival}'), 'Ramme » 12.07. 14:18:55:127 «');
 });
 
 test('unit key maps to a short label', () => {

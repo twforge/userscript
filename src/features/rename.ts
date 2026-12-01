@@ -7,7 +7,7 @@
 
 import type { IncomingAttack } from '../api/types.ts';
 import { RENAME_UNIT_LABEL, SIZE_SHORT } from '../labels.ts';
-import { formatArrival, type ServerClock } from '../match/parse.ts';
+import { formatArrivalDate, type ServerClock } from '../match/parse.ts';
 
 export const RENAME_OPEN = '»';
 export const RENAME_CLOSE = '«';
@@ -26,13 +26,13 @@ export const RENAME_PLACEHOLDERS: ReadonlyArray<Placeholder> = [
   { key: 'unit', desc: 'Langsamste Einheit (z.B. LKav)' },
   { key: 'coord', desc: 'Herkunftskoordinate (x|y)' },
   { key: 'player', desc: 'Angreifer' },
-  { key: 'arrival', desc: 'Ankunftszeit' },
+  { key: 'arrival', desc: 'Ankunftszeit mit Datum (z.B. 03.12. 14:18:55)' },
 ];
 
 /**
  * The name an attack should carry: the parts of `currentName` outside the markers, with the template's
- * output between them. `doppler` fills {doppler}, `clock` writes {arrival} relative to the server's
- * day; empty placeholders collapse. A template that yields nothing leaves the name without markers.
+ * output between them. `doppler` fills {doppler}, `clock` writes {arrival} as a fixed date in server
+ * time, since the name outlives the day; empty placeholders collapse. A template that yields nothing leaves the name without markers.
  */
 export function buildRenameName(
   attack: IncomingAttack,
@@ -85,6 +85,6 @@ function renameContext(attack: IncomingAttack, doppler: number, clock: ServerClo
     unit: RENAME_UNIT_LABEL[attack.unit] ?? attack.unit,
     coord: `${attack.sourceX}|${attack.sourceY}`,
     player: attack.attackerName,
-    arrival: formatArrival(Date.parse(attack.arrival), clock),
+    arrival: formatArrivalDate(Date.parse(attack.arrival), clock),
   };
 }

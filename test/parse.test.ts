@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { formatArrival, GAME_TIME_ZONE, parseArrival } from '../src/match/parse.ts';
+import { formatArrival, formatArrivalDate, GAME_TIME_ZONE, parseArrival } from '../src/match/parse.ts';
 
 // Real values from the de251 sample page (ms-world).
 const clock = { nowMs: 1783770672928, utcOffsetSec: 7200 };
@@ -71,4 +71,13 @@ test('an arrival before the change keeps the current offset', () => {
 
 test('formatArrival leaves out milliseconds when there are none', () => {
   assert.equal(formatArrival(parseArrival('heute um 14:18:55', clock)!, clock), 'heute um 14:18:55');
+});
+
+test('formatArrivalDate writes the date even for today and tomorrow', () => {
+  assert.equal(formatArrivalDate(parseArrival('heute um 14:18:55:127', clock)!, clock), '11.07. 14:18:55:127');
+  assert.equal(formatArrivalDate(parseArrival('morgen um 14:59:25', clock)!, clock), '12.07. 14:59:25');
+});
+
+test('formatArrivalDate uses the offset of the arrival day', () => {
+  assert.equal(formatArrivalDate(Date.UTC(2026, 9, 26, 9), beforeWinterTime), '26.10. 10:00:00');
 });
