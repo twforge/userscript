@@ -98,8 +98,6 @@ export function createApiClient(
       method: method.toUpperCase(),
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
-      // The browser cache would serve a response fetched with another API key.
-      cache: 'no-store',
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (!response.ok) {
