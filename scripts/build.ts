@@ -16,6 +16,7 @@
 
 import * as esbuild from 'esbuild';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pkg from '../package.json' with { type: 'json' };
 // Node runs this file and the client directly (erasable TypeScript only): the loader's base URL is normalised the same
@@ -23,7 +24,8 @@ import pkg from '../package.json' with { type: 'json' };
 import { twforgeBaseUrl } from '../src/api/client.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const srcDir = `${root}src/`;
+// With the platform's separator: esbuild reports file paths in it (backslashes on Windows).
+const srcDir = join(root, 'src') + sep;
 const distDir = `${root}dist`;
 
 const dev = process.argv.includes('--dev');

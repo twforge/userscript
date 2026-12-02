@@ -15,6 +15,9 @@ export function apiBaseUrl(baseUrl: string | undefined): string {
   return `${twforgeBaseUrl(baseUrl)}/api/v${API_VERSION}`;
 }
 
+// Long enough for a slow backend, short enough that a hanging one does not leave the page waiting for good.
+const REQUEST_TIMEOUT_MS = 15_000;
+
 type Method = 'get' | 'post' | 'put' | 'delete';
 
 type PathsWith<M extends Method> = { [P in keyof paths]: paths[P][M] extends undefined ? never : P }[keyof paths];
@@ -95,6 +98,7 @@ export function createApiClient(
       method: method.toUpperCase(),
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (!response.ok) {
       // Error responses may come from a proxy rather than the API: only an actual error response becomes `body`.
